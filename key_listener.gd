@@ -44,7 +44,12 @@ func judge(target_key: StringName) -> void:
 
 		# ★ここ追加：Great判定（まずは全部GreatでOK）
 		(ui as CanvasLayer).add_judgement(&"Great!", 8.0)
-
+		
+		# Score, Combo
+		ScoreManager.on_hit(&"Great")
+		
 		best_note.queue_free()
 	else:
 		print("Miss")
+		
+		ScoreManager.on_miss()
