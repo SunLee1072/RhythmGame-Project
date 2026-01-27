@@ -1,8 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://dq8uxhlmc5yq0"]
+[gd_scene load_steps=6 format=3 uid="uid://tbkvlil0noow"]
 
-[ext_resource type="Script" path="res://character.gd" id="1_4t8ff"]
-[ext_resource type="Script" path="res://hitbox.gd" id="2_4t8ff"]
-[ext_resource type="Script" path="res://hurtbox.gd" id="3_agtd6"]
+[ext_resource type="Script" uid="uid://b6o50djgrq6cu" path="res://character.gd" id="1_4t8ff"]
+[ext_resource type="Script" uid="uid://cvuqqme3u08i5" path="res://hitbox.gd" id="2_4t8ff"]
+[ext_resource type="Script" uid="uid://vigj6lnud274" path="res://hurtbox.gd" id="3_agtd6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5i61y"]
 size = Vector2(16.5, 15)
