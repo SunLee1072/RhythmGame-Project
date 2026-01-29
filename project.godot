@@ -11,5 +11,11 @@ config_version=5
 [application]
 
 config/name="CS292_Project"
+run/main_scene="uid://bgsf7juksmias"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
+<<<<<<<HEADrun/main_scene="uid://dqpjudi5lb74f"
+
+[autoload]
+
+ScoreManager="*res://scripts/ScoreManager.gd"

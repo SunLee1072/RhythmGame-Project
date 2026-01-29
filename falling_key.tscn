@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3tn183aq8qxi"]
+
+[ext_resource type="Script" uid="uid://b0kqpqpwj8u2a" path="res://falling_key.gd" id="1_ax6ko"]
+[ext_resource type="Texture2D" uid="uid://85rnjs6vyavu" path="res://arrows.webp" id="1_rfl2t"]
+
+[node name="FallingKey" type="Node2D"]
+z_index = 10
+script = ExtResource("1_ax6ko")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_rfl2t")
+hframes = 4
+vframes = 3
+frame = 4

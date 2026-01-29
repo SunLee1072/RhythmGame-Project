@@ -1,0 +1,39 @@
+extends Node2D
+
+@export var falling_key_scene: PackedScene
+@export var notes_path: NodePath
+@export var spawn_x: float = 1200.0
+@export var spawn_y: float = 500.0
+
+@export var texture_a: Texture2D  # ★黄色矢印
+@export var texture_s: Texture2D  # ★青矢印
+
+var notes_node: Node
+
+func _ready() -> void:
+	notes_node = get_node(notes_path)
+
+func _on_spawn_timer_timeout() -> void:
+	var note := falling_key_scene.instantiate() as FallingKey
+	note.global_position = Vector2(spawn_x, spawn_y)
+	note.key = &"A"
+	note.note_texture = texture_a
+	note.sprite_scale = 0.3   # ← ここで小さく
+	notes_node.add_child(note)
+
+	
+	
+
+
+func _on_spawn_timer_s_timeout() -> void:
+	_spawn_s_note_delayed()
+
+func _spawn_s_note_delayed() -> void:
+	await get_tree().create_timer(0.35).timeout
+
+	var note := falling_key_scene.instantiate() as FallingKey
+	note.global_position = Vector2(spawn_x, spawn_y)
+	note.key = &"S"
+	note.note_texture = texture_s
+	note.sprite_scale = 0.3   # 同じ or 別の値でもOK
+	notes_node.add_child(note)
