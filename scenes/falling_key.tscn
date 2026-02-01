@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://b3tn183aq8qxi"]
 
-[ext_resource type="Script" uid="uid://b0kqpqpwj8u2a" path="res://falling_key.gd" id="1_ax6ko"]
-[ext_resource type="Texture2D" uid="uid://85rnjs6vyavu" path="res://arrows.webp" id="1_rfl2t"]
+[ext_resource type="Script" uid="uid://b0kqpqpwj8u2a" path="res://scripts/falling_key.gd" id="1_ax6ko"]
+[ext_resource type="Texture2D" uid="uid://85rnjs6vyavu" path="res://art/arrows.webp" id="1_rfl2t"]
 
 [node name="FallingKey" type="Node2D"]
 z_index = 10

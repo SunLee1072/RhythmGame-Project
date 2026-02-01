@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://85rnjs6vyavu"
-path="res://.godot/imported/arrows.webp-004b7a9057b373d139a632bbbe77c0fa.ctex"
+uid="uid://dm4syxvbawucf"
+path="res://.godot/imported/Screenshot 2026-01-27 at 11.18.08.png-7002d6754faf09dd0bfb02ef39790c8a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arrows.webp"
-dest_files=["res://.godot/imported/arrows.webp-004b7a9057b373d139a632bbbe77c0fa.ctex"]
+source_file="res://art/Screenshot 2026-01-27 at 11.18.08.png"
+dest_files=["res://.godot/imported/Screenshot 2026-01-27 at 11.18.08.png-7002d6754faf09dd0bfb02ef39790c8a.ctex"]
 
 [params]
 
