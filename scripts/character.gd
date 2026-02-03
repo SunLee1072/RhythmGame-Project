@@ -17,7 +17,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("atk_act"):
-		print("Input!")
+		print("Input")
 		test_atk1()
 
 #sets the flip_atk bool to the proper orientation based on movement
@@ -25,7 +25,7 @@ func _flipped(flip):
 	var flipstate = flip_atk
 	flip_atk = flip
 	if flip_atk != flipstate:
-		print("you have turned around!")
+		print("you have turned around")
 
 
 func take_damage(damage: int):
@@ -45,4 +45,4 @@ func test_atk1():
 		hitbox.activate(Vector2(20, 0), Vector2(5, 10), 1, 1.0)
 	else:
 		hitbox.activate(Vector2(-20, 0), Vector2(5, 10), 1, 1.0)
-	print("attacked!")
+	print("attacked")

@@ -20,7 +20,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if attackReady:
 		attackReady = false
-		print("Enemy Attack!")
+		print("Enemy Attack")
 		test_atk1()
 		await(get_tree().create_timer(5.0).timeout)
 		attackReady = true
@@ -50,4 +50,4 @@ func test_atk1():
 		hitbox.activate(Vector2(20, 0), Vector2(5, 10), 1, 1.0)
 	else:
 		hitbox.activate(Vector2(-20, 0), Vector2(5, 10), 1, 1.0)
-	print("attacked!")
+	print("attacked")

@@ -11,8 +11,5 @@ func activate(offset: Vector2, size: Vector2, damage_value: int, duration: float
 	collider.shape.extents = size
 	damage = damage_value
 	collider.set_disabled(false)
-	print(collider.is_disabled())
 	await(get_tree().create_timer(duration).timeout)
 	collider.set_disabled(true)
-	print(collider.is_disabled())
-	print("success?")
