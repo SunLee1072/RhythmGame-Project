@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://bgsf7juksmias"]
+
+[ext_resource type="Script" uid="uid://uc21o01lo5ry" path="res://character movement/test_character.gd" id="1_aa37k"]
+[ext_resource type="Texture2D" uid="uid://bg7gg2gvh6qvy" path="res://art/test sprite.png" id="1_wqsat"]
+[ext_resource type="PackedScene" uid="uid://tbkvlil0noow" path="res://scenes/hitbox-hurtbox.tscn" id="3_xwcpw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cuevi"]
+radius = 4.0
+height = 14.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yeanm"]
+atlas = ExtResource("1_wqsat")
+region = Rect2(20, 0, 24.296295, 64)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="test character" type="CharacterBody2D" parent="."]
+script = ExtResource("1_aa37k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="test character"]
+position = Vector2(0, 21)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_cuevi")
+
+[node name="Sprite2D" type="Sprite2D" parent="test character"]
+position = Vector2(0, -5)
+texture = SubResource("AtlasTexture_yeanm")
+
+[node name="Hitbox-Hurtbox" parent="test character" instance=ExtResource("3_xwcpw")]

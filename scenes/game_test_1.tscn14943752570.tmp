@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bvrxortgf5hl2"]
+
+[ext_resource type="PackedScene" uid="uid://bgsf7juksmias" path="res://scenes/player.tscn" id="1_vn5yr"]
+[ext_resource type="PackedScene" uid="uid://vcvcfhva7qjm" path="res://scenes/enemy.tscn" id="2_yo6kr"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="player" parent="." instance=ExtResource("1_vn5yr")]
+
+[node name="Hitbox-Hurtbox" parent="." instance=ExtResource("2_yo6kr")]
+position = Vector2(256, 91)
+
+[node name="Hitbox-Hurtbox2" parent="." instance=ExtResource("2_yo6kr")]
+position = Vector2(99, 91)

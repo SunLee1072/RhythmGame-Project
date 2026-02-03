@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://vcvcfhva7qjm"]
+
+[ext_resource type="Script" uid="uid://b2e3dkfqgqfvf" path="res://scripts/enemy.gd" id="1_4ra3w"]
+[ext_resource type="Script" uid="uid://cvuqqme3u08i5" path="res://scripts/hitbox.gd" id="2_5uy6h"]
+[ext_resource type="Script" uid="uid://vigj6lnud274" path="res://scripts/hurtbox.gd" id="3_c4w8v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5i61y"]
+size = Vector2(16.5, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cmm5u"]
+size = Vector2(21, 32)
+
+[node name="Hitbox-Hurtbox" type="Node2D"]
+
+[node name="Enemy" type="Node2D" parent="."]
+script = ExtResource("1_4ra3w")
+
+[node name="Hitbox" type="Area2D" parent="Enemy"]
+script = ExtResource("2_5uy6h")
+
+[node name="Hitbox_Shape" type="CollisionShape2D" parent="Enemy/Hitbox"]
+shape = SubResource("RectangleShape2D_5i61y")
+disabled = true
+debug_color = Color(0.99215686, 0, 0, 1)
+
+[node name="Hurtbox" type="Area2D" parent="Enemy"]
+script = ExtResource("3_c4w8v")
+
+[node name="Hurtbox_Shape" type="CollisionShape2D" parent="Enemy/Hurtbox"]
+shape = SubResource("RectangleShape2D_cmm5u")
+debug_color = Color(0, 0, 1, 1)
+
+[connection signal="area_entered" from="Enemy/Hurtbox" to="Enemy" method="_on_hurtbox_area_entered"]

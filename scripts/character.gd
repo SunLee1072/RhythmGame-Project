@@ -6,9 +6,12 @@ extends Node2D
 @onready var hitbox: Hitbox = $Hitbox
 @onready var hurtbox: Hurtbox = $Hurtbox
 
+var flip_atk: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:	
+	#links the flip signal from the player's rigidbody to flip the orientation of hitboxes
+	find_parent("test character").flipped.connect(_flipped)
 	hitbox.team = !self.team
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -17,12 +20,19 @@ func _process(delta: float) -> void:
 		print("Input!")
 		test_atk1()
 
+#sets the flip_atk bool to the proper orientation based on movement
+func _flipped(flip):
+	var flipstate = flip_atk
+	flip_atk = flip
+	if flip_atk != flipstate:
+		print("you have turned around!")
+
 
 func take_damage(damage: int):
 	health -= damage
 	print("health: " + str(health))
 	
-func _on_hurtbox_area_entered(opponent_hitbox: Area2D) -> void:
+func _on_hurtbox_area_entered(opponent_hitbox: Hitbox) -> void:
 	print("Hit")
 	if opponent_hitbox.team != self.team:
 		take_damage(opponent_hitbox.damage)
@@ -31,5 +41,8 @@ func _on_hurtbox_area_entered(opponent_hitbox: Area2D) -> void:
 
 
 func test_atk1():
-	hitbox.activate(Vector2(50, 38), Vector2(5, 10), 1, 3.0)
+	if(flip_atk):
+		hitbox.activate(Vector2(20, 0), Vector2(5, 10), 1, 1.0)
+	else:
+		hitbox.activate(Vector2(-20, 0), Vector2(5, 10), 1, 1.0)
 	print("attacked!")
