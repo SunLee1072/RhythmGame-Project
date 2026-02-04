@@ -10,6 +10,8 @@ var notes_node: Node
 var judgement_x: float
 var judgement_y: float
 
+signal rhythm_action(action: String) 
+
 func _ready() -> void:
 	notes_node = get_node(notes_path)
 	judgement_x = get_node(judgement_line_path).global_position.x
@@ -20,8 +22,10 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_A:
 			judge(&"A")
+			rhythm_action.emit("punch")
 		elif event.keycode == KEY_S:
 			judge(&"S")
+			rhythm_action.emit("kick")
 
 func judge(target_key: StringName) -> void:
 	var best_note: FallingKey = null

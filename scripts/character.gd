@@ -9,16 +9,26 @@ extends Node2D
 var flip_atk: bool = false
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:	
-	#links the flip signal from the player's rigidbody to flip the orientation of hitboxes
-	find_parent("test character").flipped.connect(_flipped)
+func _ready() -> void:
+	# Character -> HitboxHurtbox -> TestCharacter
+	var mover = get_parent()
+	if mover != null:
+		mover = mover.get_parent()
+
+	if mover == null:
+		push_error("character.gd: mover is null (could not find TestCharacter)")
+		return
+
+	if mover.has_signal("flipped"):
+		mover.flipped.connect(_flipped)
+	else:
+		push_error("character.gd: expected signal 'flipped' on TestCharacter, but not found")
+
 	hitbox.team = !self.team
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("atk_act"):
-		print("Input")
-		test_atk1()
+func do_attack(kind: String) -> void:
+	test_atk1()
 
 #sets the flip_atk bool to the proper orientation based on movement
 func _flipped(flip):

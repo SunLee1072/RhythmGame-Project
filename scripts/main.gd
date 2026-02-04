@@ -1,5 +1,8 @@
 extends Node2D
 
+@onready var key_listener = $KeyListener
+@onready var character = $CombatRoot/Combat/player/TestCharacter/HitboxHurtbox/Character
+
 @export var falling_key_scene: PackedScene
 @export var notes_path: NodePath
 @export var spawn_x: float = 1200.0
@@ -12,6 +15,10 @@ var notes_node: Node
 
 func _ready() -> void:
 	notes_node = get_node(notes_path)
+	key_listener.rhythm_action.connect(_on_rhythm_action)
+
+func _on_rhythm_action(action: String) -> void:
+	character.do_attack(action)
 
 func _on_spawn_timer_timeout() -> void:
 	var note := falling_key_scene.instantiate() as FallingKey
