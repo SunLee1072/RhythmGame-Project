@@ -1,14 +1,18 @@
-[gd_scene load_steps=6 format=3 uid="uid://vcvcfhva7qjm"]
+[gd_scene load_steps=8 format=3 uid="uid://vcvcfhva7qjm"]
 
 [ext_resource type="Script" uid="uid://b2e3dkfqgqfvf" path="res://scripts/enemy.gd" id="1_4ra3w"]
 [ext_resource type="Script" uid="uid://cvuqqme3u08i5" path="res://scripts/hitbox.gd" id="2_5uy6h"]
 [ext_resource type="Script" uid="uid://vigj6lnud274" path="res://scripts/hurtbox.gd" id="3_c4w8v"]
+[ext_resource type="Texture2D" uid="uid://ht5tsigj15bf" path="res://art/Enemy sprite.png" id="4_5uy6h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5i61y"]
 size = Vector2(16.5, 15)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cmm5u"]
 size = Vector2(21, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4w8v"]
+atlas = ExtResource("4_5uy6h")
 
 [node name="Hitbox-Hurtbox" type="Node2D"]
 
@@ -29,5 +33,8 @@ script = ExtResource("3_c4w8v")
 [node name="Hurtbox_Shape" type="CollisionShape2D" parent="Enemy/Hurtbox"]
 shape = SubResource("RectangleShape2D_cmm5u")
 debug_color = Color(0, 0, 1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy"]
+texture = SubResource("AtlasTexture_c4w8v")
 
 [connection signal="area_entered" from="Enemy/Hurtbox" to="Enemy" method="_on_hurtbox_area_entered"]
