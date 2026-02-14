@@ -16,8 +16,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("atk_act"):
+	if Input.is_action_just_pressed("punch"):
 		print("Input")
+		if find_parent("test character").lock:
+			return
 		test_atk1()
 
 #sets the flip_atk bool to the proper orientation based on movement
@@ -42,7 +44,7 @@ func _on_hurtbox_area_entered(opponent_hitbox: Hitbox) -> void:
 
 func test_atk1():
 	if(flip_atk):
-		hitbox.activate(Vector2(20, 0), Vector2(5, 10), 1, 1.0)
+		hitbox.activate(Vector2(-25, 0), Vector2(5, 5), 1, 0.6)
 	else:
-		hitbox.activate(Vector2(-20, 0), Vector2(5, 10), 1, 1.0)
+		hitbox.activate(Vector2(25, 0), Vector2(5, 5), 1, 0.6)
 	print("attacked")

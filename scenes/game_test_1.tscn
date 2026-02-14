@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://vcvcfhva7qjm" path="res://scenes/enemy.tscn" id="2_yo6kr"]
 
 [node name="Node2D" type="Node2D"]
+texture_filter = 1
 
 [node name="player" parent="." instance=ExtResource("1_vn5yr")]
 
