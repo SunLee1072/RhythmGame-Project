@@ -10,7 +10,7 @@ size = Vector2(16.5, 15)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cmm5u"]
 size = Vector2(21, 32)
 
-[node name="Hitbox-Hurtbox" type="Node2D"]
+[node name="HitboxHurtbox" type="Node2D"]
 
 [node name="Character" type="Node2D" parent="."]
 script = ExtResource("1_2hsdf")

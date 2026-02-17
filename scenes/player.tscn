@@ -298,17 +298,17 @@ animations = [{
 
 [node name="player" type="Node2D"]
 
-[node name="test character" type="CharacterBody2D" parent="."]
+[node name="TestCharacter" type="CharacterBody2D" parent="."]
 script = ExtResource("1_aa37k")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="test character"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestCharacter"]
 position = Vector2(0, 21)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_cuevi")
 
-[node name="Hitbox-Hurtbox" parent="test character" instance=ExtResource("3_xwcpw")]
+[node name="Hitbox-Hurtbox" parent="TestCharacter" instance=ExtResource("3_xwcpw")]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="test character"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="TestCharacter"]
 texture_filter = 1
 position = Vector2(-1, 1)
 scale = Vector2(2, 2)
