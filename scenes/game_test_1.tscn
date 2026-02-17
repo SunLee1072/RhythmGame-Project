@@ -1,15 +1,19 @@
-[gd_scene load_steps=3 format=3 uid="uid://bvrxortgf5hl2"]
+[gd_scene load_steps=4 format=3 uid="uid://bvrxortgf5hl2"]
 
 [ext_resource type="PackedScene" uid="uid://bgsf7juksmias" path="res://scenes/player.tscn" id="1_vn5yr"]
 [ext_resource type="PackedScene" uid="uid://vcvcfhva7qjm" path="res://scenes/enemy.tscn" id="2_yo6kr"]
+[ext_resource type="PackedScene" uid="uid://dqpjudi5lb74f" path="res://scenes/main.tscn" id="3_8uxdm"]
 
 [node name="Node2D" type="Node2D"]
 texture_filter = 1
 
 [node name="player" parent="." instance=ExtResource("1_vn5yr")]
+position = Vector2(266, 175)
 
 [node name="Enemy1" parent="." instance=ExtResource("2_yo6kr")]
 position = Vector2(407, 162)
 
 [node name="Enemy2" parent="." instance=ExtResource("2_yo6kr")]
 position = Vector2(129, 160)
+
+[node name="Main" parent="." instance=ExtResource("3_8uxdm")]

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://uc21o01lo5ry" path="res://character movement/test_character.gd" id="1_aa37k"]
 [ext_resource type="Texture2D" uid="uid://b6wmarypps66m" path="res://art/Player-Sheet.png" id="3_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://tbkvlil0noow" path="res://scenes/hitbox-hurtbox.tscn" id="3_xwcpw"]
-[ext_resource type="Script" uid="uid://ckm2hhbcyotjk" path="res://scenes/player_anim.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://ckm2hhbcyotjk" path="res://scripts/player_anim.gd" id="4_dqkch"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cuevi"]
 radius = 4.0

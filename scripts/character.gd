@@ -21,6 +21,12 @@ func _process(delta: float) -> void:
 		if find_parent("test character").lock:
 			return
 		test_atk1()
+	if Input.is_action_just_pressed("kick"):
+		print("Input")
+		if find_parent("test character").lock:
+			return
+		test_atk2()
+	
 
 #sets the flip_atk bool to the proper orientation based on movement
 func _flipped(flip):
@@ -43,8 +49,7 @@ func _on_hurtbox_area_entered(opponent_hitbox: Hitbox) -> void:
 
 
 func test_atk1():
-	if(flip_atk):
-		hitbox.activate(Vector2(-25, 0), Vector2(5, 5), 1, 0.6)
-	else:
-		hitbox.activate(Vector2(25, 0), Vector2(5, 5), 1, 0.6)
-	print("attacked")
+	hitbox.punch(false, 0.6, flip_atk)
+		
+func test_atk2():
+	hitbox.kick(false, 0.6, flip_atk)

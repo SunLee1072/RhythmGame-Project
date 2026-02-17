@@ -46,8 +46,4 @@ func _on_hurtbox_area_entered(opponent_hitbox: Hitbox) -> void:
 
 
 func test_atk1():
-	if(flip_atk):
-		hitbox.activate(Vector2(20, 0), Vector2(5, 10), 1, 1.0)
-	else:
-		hitbox.activate(Vector2(-20, 0), Vector2(5, 10), 1, 1.0)
-	print("attacked")
+	hitbox.punch(false, 0.6, flip_atk)
