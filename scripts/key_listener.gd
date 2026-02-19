@@ -20,10 +20,10 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_A:
+		if event.keycode == KEY_P:
 			judge(&"A")
 			rhythm_action.emit("punch")
-		elif event.keycode == KEY_S:
+		elif event.keycode == KEY_K:
 			judge(&"S")
 			rhythm_action.emit("kick")
 

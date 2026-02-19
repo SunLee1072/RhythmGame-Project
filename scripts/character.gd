@@ -28,14 +28,27 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("punch"):
+	pass
+#	if Input.is_action_just_pressed("punch"):
+#		print("Input")
+#		if find_parent("test character").lock:
+#			return
+#		test_atk1()
+#	if Input.is_action_just_pressed("kick"):
+#		print("Input")
+#		if find_parent("test character").lock:
+#			return
+#		test_atk2()
+		
+func do_attack(action):
+	if action == "punch":
 		print("Input")
-		if find_parent("test character").lock:
+		if find_parent("TestCharacter").lock:
 			return
 		test_atk1()
-	if Input.is_action_just_pressed("kick"):
+	if action == "kick":
 		print("Input")
-		if find_parent("test character").lock:
+		if find_parent("TestCharacter").lock:
 			return
 		test_atk2()
 	

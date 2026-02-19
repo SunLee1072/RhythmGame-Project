@@ -1,6 +1,6 @@
 [gd_scene load_steps=39 format=3 uid="uid://bgsf7juksmias"]
 
-[ext_resource type="Script" uid="uid://xu2gnjvscw4n" path="res://scripts/test_character.gd" id="1_aa37k"]
+[ext_resource type="Script" uid="uid://uc21o01lo5ry" path="res://scripts/test_character.gd" id="1_aa37k"]
 [ext_resource type="Texture2D" uid="uid://b6wmarypps66m" path="res://art/Player-Sheet.png" id="3_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://tbkvlil0noow" path="res://scenes/hitbox-hurtbox.tscn" id="3_xwcpw"]
 
@@ -306,7 +306,7 @@ position = Vector2(0, 21)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_cuevi")
 
-[node name="Hitbox-Hurtbox" parent="TestCharacter" instance=ExtResource("3_xwcpw")]
+[node name="HitboxHurtbox" parent="TestCharacter" instance=ExtResource("3_xwcpw")]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="TestCharacter"]
 texture_filter = 1

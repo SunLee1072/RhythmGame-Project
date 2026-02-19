@@ -1,0 +1,76 @@
+[gd_scene load_steps=12 format=3 uid="uid://dqpjudi5lb74f"]
+
+[ext_resource type="Script" uid="uid://s6l31l5osb31" path="res://scripts/main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b3tn183aq8qxi" path="res://scenes/falling_key.tscn" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://d481hp7nhey2" path="res://art/Untitled presentation copy.png" id="3_7mycd"]
+[ext_resource type="Script" uid="uid://bucilib74y4t7" path="res://scripts/key_listener.gd" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cnsc5knd55ht7" path="res://art/Untitled presentation.png" id="4_272bh"]
+[ext_resource type="Texture2D" uid="uid://8biu58nkccor" path="res://art/Untitled presentation (1).png" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://chxqrhbvn5ws" path="res://art/Screenshot 2026-01-27 at 11.12.02.png" id="7_5vw27"]
+[ext_resource type="Script" uid="uid://fnxruifgnnot" path="res://scripts/ui.gd" id="7_kek77"]
+[ext_resource type="Texture2D" uid="uid://dm4syxvbawucf" path="res://art/Screenshot 2026-01-27 at 11.18.08.png" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://dtn6o47067pb1" path="res://scenes/HUD.tscn" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://bvrxortgf5hl2" path="res://scenes/game_test_1.tscn" id="11_ya4ey"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_ig7tw")
+falling_key_scene = ExtResource("2_0xm2m")
+notes_path = NodePath("Notes")
+texture_a = ExtResource("3_7mycd")
+texture_s = ExtResource("4_272bh")
+
+[node name="Notes" type="Node2D" parent="."]
+
+[node name="JudgementLine" type="Node2D" parent="."]
+position = Vector2(100, 500)
+
+[node name="Sprite2D" type="Sprite2D" parent="JudgementLine"]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_7mycd")
+hframes = 4
+vframes = 3
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 0.7
+autostart = true
+
+[node name="KeyListener" type="Node" parent="."]
+script = ExtResource("3_h2yge")
+notes_path = NodePath("../Notes")
+judgement_line_path = NodePath("../JudgementLine")
+ui_path = NodePath("../UI")
+
+[node name="SpawnTimerS" type="Timer" parent="."]
+wait_time = 2.8
+autostart = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("7_kek77")
+
+[node name="DanceMeter" type="TextureProgressBar" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 2474.0
+offset_bottom = 439.0
+scale = Vector2(0.1, 0.1)
+texture_under = ExtResource("7_5vw27")
+texture_progress = ExtResource("8_5vw27")
+
+[node name="JudgeText" type="Label" parent="UI"]
+visible = false
+offset_left = 25.0
+offset_top = 400.0
+offset_right = 168.0
+offset_bottom = 467.0
+scale = Vector2(2, 2)
+theme_override_font_sizes/font_size = 48
+text = "Great!"
+
+[node name="HUD" parent="." instance=ExtResource("10_4c57u")]
+
+[node name="CombatRoot" type="Node2D" parent="."]
+
+[node name="Combat" parent="CombatRoot" instance=ExtResource("11_ya4ey")]
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="SpawnTimerS" to="." method="_on_spawn_timer_s_timeout"]
