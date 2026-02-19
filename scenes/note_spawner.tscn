@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://csrm5peu8t1nc"]
+
+[ext_resource type="Script" uid="uid://c5gwdg2gbs60x" path="res://scripts/note_spawner.gd" id="1_6754n"]
+[ext_resource type="Script" uid="uid://cwvtxonochs0i" path="res://scripts/BeatClock.gd" id="2_geosa"]
+[ext_resource type="PackedScene" uid="uid://b3tn183aq8qxi" path="res://scenes/falling_key.tscn" id="2_y4ef2"]
+
+[node name="NoteSpawner" type="Node2D"]
+script = ExtResource("1_6754n")
+falling_key_scene = ExtResource("2_y4ef2")
+bpm = 300.0
+
+[node name="BeatClock" type="Node" parent="."]
+script = ExtResource("2_geosa")

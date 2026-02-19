@@ -1,22 +1,29 @@
-[gd_scene load_steps=12 format=3 uid="uid://dqpjudi5lb74f"]
+[gd_scene load_steps=17 format=3 uid="uid://dqpjudi5lb74f"]
 
 [ext_resource type="Script" uid="uid://s6l31l5osb31" path="res://scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://b3tn183aq8qxi" path="res://scenes/falling_key.tscn" id="2_0xm2m"]
-[ext_resource type="Texture2D" uid="uid://d481hp7nhey2" path="res://art/Untitled presentation copy.png" id="3_7mycd"]
 [ext_resource type="Script" uid="uid://bucilib74y4t7" path="res://scripts/key_listener.gd" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://cnsc5knd55ht7" path="res://art/Untitled presentation.png" id="4_272bh"]
-[ext_resource type="Texture2D" uid="uid://8biu58nkccor" path="res://art/Untitled presentation (1).png" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://6uxkm0dhsr45" path="res://art/ChatGPT Image Feb 17, 2026, 12_00_10 PM.png" id="4_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://chxqrhbvn5ws" path="res://art/Screenshot 2026-01-27 at 11.12.02.png" id="7_5vw27"]
 [ext_resource type="Script" uid="uid://fnxruifgnnot" path="res://scripts/ui.gd" id="7_kek77"]
 [ext_resource type="Texture2D" uid="uid://dm4syxvbawucf" path="res://art/Screenshot 2026-01-27 at 11.18.08.png" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://dtn6o47067pb1" path="res://scenes/HUD.tscn" id="10_4c57u"]
 [ext_resource type="PackedScene" uid="uid://bvrxortgf5hl2" path="res://scenes/game_test_1.tscn" id="11_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://csrm5peu8t1nc" path="res://scenes/note_spawner.tscn" id="12_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://ccg2j3wnbcjf6" path="res://audio/blue-eyes-by-peyruis.mp3" id="13_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://cntre278f2rcp" path="res://art/Punch!.png" id="13_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://cvmxqhtao24dt" path="res://art/Kick!.png" id="14_jbj1t"]
+[ext_resource type="Script" uid="uid://cvsbxbuidtnjj" path="res://scenes/audio_stream_player_2d.gd" id="14_jkv2x"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jbj1t"]
+load_path = "res://.godot/imported/punch.png-4ab1a7767988e2eeff6704006de8e693.ctex"
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_ig7tw")
 falling_key_scene = ExtResource("2_0xm2m")
 notes_path = NodePath("Notes")
-texture_a = ExtResource("3_7mycd")
+texture_a = SubResource("CompressedTexture2D_jbj1t")
 texture_s = ExtResource("4_272bh")
 
 [node name="Notes" type="Node2D" parent="."]
@@ -25,10 +32,8 @@ texture_s = ExtResource("4_272bh")
 position = Vector2(100, 500)
 
 [node name="Sprite2D" type="Sprite2D" parent="JudgementLine"]
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("5_7mycd")
-hframes = 4
-vframes = 3
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_jkv2x")
 
 [node name="SpawnTimer" type="Timer" parent="."]
 wait_time = 0.7
@@ -72,5 +77,13 @@ text = "Great!"
 
 [node name="Combat" parent="CombatRoot" instance=ExtResource("11_ya4ey")]
 
-[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
-[connection signal="timeout" from="SpawnTimerS" to="." method="_on_spawn_timer_s_timeout"]
+[node name="NoteSpawner" parent="." instance=ExtResource("12_eb6dy")]
+notes_path = NodePath("../Notes")
+texture_a = ExtResource("13_jkv2x")
+texture_s = ExtResource("14_jbj1t")
+bpm = 64.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("13_a8y0u")
+volume_db = -4.789
+script = ExtResource("14_jkv2x")

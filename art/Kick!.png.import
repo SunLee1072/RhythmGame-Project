@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://85rnjs6vyavu"
-path="res://.godot/imported/arrows.webp-8279d48dd9fd5aff5f32f194d4f55de2.ctex"
+uid="uid://cvmxqhtao24dt"
+path="res://.godot/imported/Kick!.png-ab851a56f7594b09ea495ec3dba554f6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/arrows.webp"
-dest_files=["res://.godot/imported/arrows.webp-8279d48dd9fd5aff5f32f194d4f55de2.ctex"]
+source_file="res://art/Kick!.png"
+dest_files=["res://.godot/imported/Kick!.png-ab851a56f7594b09ea495ec3dba554f6.ctex"]
 
 [params]
 
