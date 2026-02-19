@@ -1,0 +1,74 @@
+[gd_scene load_steps=2 format=3 uid="uid://djp7so86gj214"]
+
+[ext_resource type="Script" uid="uid://2510xm47tlhu" path="res://scripts/TitleController.gd" id="1_fgkus"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fgkus")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -17.5
+offset_right = 4.0
+offset_bottom = 17.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LogoLabel" type="Label" parent="Center"]
+layout_mode = 2
+
+[node name="BPMButton" type="Button" parent="Center"]
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+text = "BPM Setting"
+
+[node name="BottomRight" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -77.0
+offset_right = -20.0
+offset_bottom = -37.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="SettingsButton" type="Button" parent="BottomRight"]
+layout_mode = 2
+text = "Setting"
+
+[node name="ExitButton" type="Button" parent="BottomRight"]
+layout_mode = 2
+text = "Exit"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="PopupLayer" type="CanvasLayer" parent="."]
+
+[node name="BPMDialog" type="AcceptDialog" parent="PopupLayer"]
+
+[node name="BPMInput" type="LineEdit" parent="PopupLayer/BPMDialog"]
+offset_right = 68.5625
+offset_bottom = 31.0
