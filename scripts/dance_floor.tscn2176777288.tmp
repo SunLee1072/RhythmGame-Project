@@ -1,0 +1,115 @@
+[gd_scene load_steps=8 format=3 uid="uid://dfr7xyrh3bjng"]
+
+[ext_resource type="Script" uid="uid://da6wc8hrugsnq" path="res://dance_floor.gd" id="1_3n4v2"]
+[ext_resource type="Texture2D" uid="uid://cdwi0yt80qsd2" path="res://art/Dance Tile-Sheet.png" id="2_adrc4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdpfw"]
+atlas = ExtResource("2_adrc4")
+region = Rect2(0, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vw8a"]
+atlas = ExtResource("2_adrc4")
+region = Rect2(80, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnv04"]
+atlas = ExtResource("2_adrc4")
+region = Rect2(160, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfrkd"]
+atlas = ExtResource("2_adrc4")
+region = Rect2(240, 0, 80, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_puw4j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wdpfw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vw8a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xnv04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfrkd")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}]
+
+[node name="Dance_Floor" type="Node2D"]
+script = ExtResource("1_3n4v2")
+
+[node name="tile_a1" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1, 0)
+sprite_frames = SubResource("SpriteFrames_puw4j")
+animation = &"move"
+
+[node name="tile a2" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-9, 5)
+sprite_frames = SubResource("SpriteFrames_puw4j")
+animation = &"move"
+
+[node name="tile a3" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-20, 11)
+sprite_frames = SubResource("SpriteFrames_puw4j")
+animation = &"move"
+
+[node name="tile b1" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(63, 0)
+sprite_frames = SubResource("SpriteFrames_puw4j")
+animation = &"move"
+
+[node name="tile b2" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(54, 5)
+sprite_frames = SubResource("SpriteFrames_puw4j")
+animation = &"move"
+
+[node name="tile b3" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(43, 11)
+sprite_frames = SubResource("SpriteFrames_puw4j")
+animation = &"move"
+
+[node name="tile a4" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-31, 17)
+sprite_frames = SubResource("SpriteFrames_puw4j")
+animation = &"move"
+
+[node name="tile a5" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-40, 22)
+sprite_frames = SubResource("SpriteFrames_puw4j")
+animation = &"move"
+
+[node name="tile a6" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-51, 28)
+sprite_frames = SubResource("SpriteFrames_puw4j")
+animation = &"move"
+
+[node name="tile b4" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(32, 17)
+sprite_frames = SubResource("SpriteFrames_puw4j")
+animation = &"move"
+
+[node name="tile b5" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(22, 22)
+sprite_frames = SubResource("SpriteFrames_puw4j")
+animation = &"move"
+
+[node name="tile b6" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(11, 28)
+sprite_frames = SubResource("SpriteFrames_puw4j")
+animation = &"move"

@@ -4,7 +4,7 @@ class_name NoteSpawner
 @export var falling_key_scene: PackedScene
 @export var notes_path: NodePath          # ★ノーツを入れる場所（Mainで使ってたNotesノード）
 @export var spawn_x: float = 1200.0
-@export var spawn_y: float = 500.0
+@export var spawn_y: float = 653
 
 @export var texture_a: Texture2D
 @export var texture_s: Texture2D
@@ -50,7 +50,7 @@ func _spawn_note(key: StringName) -> void:
 	var fk = falling_key_scene.instantiate() as FallingKey
 	fk.global_position = Vector2(spawn_x, spawn_y)
 	fk.key = key
-	fk.sprite_scale = 0.1
+	fk.sprite_scale = 4
 
 	if key == &"A":
 		fk.note_texture = texture_a

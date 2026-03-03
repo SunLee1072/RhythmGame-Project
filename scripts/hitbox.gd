@@ -47,3 +47,4 @@ func kick(damage_mod: bool, duration: float, flip: bool):
 	collider.set_disabled(true)
 	
 	atk_end.emit()
+	

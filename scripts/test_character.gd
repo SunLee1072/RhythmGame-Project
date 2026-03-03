@@ -1,7 +1,7 @@
 extends CharacterBody2D
 ##
 
-@export var character_speed : float = 80
+@export var character_speed : float = 120
 @export var speed_up : float = 20
 @export var slow_down : float = 6
 

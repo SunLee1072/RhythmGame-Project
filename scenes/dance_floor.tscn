@@ -1,0 +1,82 @@
+[gd_scene load_steps=12 format=3 uid="uid://dfr7xyrh3bjng"]
+
+[ext_resource type="Script" uid="uid://da6wc8hrugsnq" path="res://dance_floor.gd" id="1_3n4v2"]
+[ext_resource type="Texture2D" uid="uid://bcnleuty7j57u" path="res://art/Dance_Floor_2_Sheet.png" id="2_wb8vl"]
+[ext_resource type="Texture2D" uid="uid://ds7qifjq477p6" path="res://art/Discoball-Sheet.png" id="3_adrc4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nr7nq"]
+atlas = ExtResource("2_wb8vl")
+region = Rect2(0, 0, 288, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqr3i"]
+atlas = ExtResource("2_wb8vl")
+region = Rect2(288, 0, 288, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3s63"]
+atlas = ExtResource("2_wb8vl")
+region = Rect2(576, 0, 288, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_puw4j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nr7nq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqr3i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h3s63")
+}],
+"loop": true,
+"name": &"move",
+"speed": 2.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puw4j"]
+atlas = ExtResource("3_adrc4")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4dtjk"]
+atlas = ExtResource("3_adrc4")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31dm3"]
+atlas = ExtResource("3_adrc4")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hmr6b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_puw4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4dtjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31dm3")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}]
+
+[node name="Dance_Floor" type="Node2D"]
+script = ExtResource("1_3n4v2")
+
+[node name="floor" type="AnimatedSprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(187, 126)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_puw4j")
+animation = &"move"
+
+[node name="disco ball" type="AnimatedSprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(1, -167)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_hmr6b")
+animation = &"move"
