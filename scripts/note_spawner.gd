@@ -18,10 +18,11 @@ var _chart_i: int = 0
 @onready var notes_node: Node = get_node(notes_path)
 
 func _ready() -> void:
-	clock.set_bpm(bpm)
-	_build_test_chart()
+	# ここでは準備だけする（勝手に開始しない）
 	clock.beat.connect(_on_beat)
-	clock.start()
+
+	# notes_node は notes_path が export されてるので ready で取ってOK
+	notes_node = get_node(notes_path)
 
 func _build_test_chart() -> void:
 	# テスト：8拍、AとSを交互に出す
@@ -58,3 +59,17 @@ func _spawn_note(key: StringName) -> void:
 		fk.note_texture = texture_s
 
 	notes_node.add_child(fk)
+	
+func start_from_song() -> void:
+	# タイトルで決めたBPMを反映（なければexportのbpmを使う）
+	if GameSettings.bpm > 0:
+		bpm = float(GameSettings.bpm)
+
+	# チャート初期化
+	chart.clear()
+	_chart_i = 0
+	_build_test_chart()
+
+	# Clock初期化して開始
+	clock.set_bpm(bpm)
+	clock.start()

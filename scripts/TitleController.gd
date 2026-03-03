@@ -16,13 +16,13 @@ extends Control
 @onready var audio_player: AudioStreamPlayer = $AudioStreamPlayer
 
 var allow_start_input := true
-var bpm := 120
+var bpm: float = 120
 
 var selected_song_path: String = ""
 var selected_song_stream: AudioStreamMP3 = null
 
-const MIN_BPM := 60
-const MAX_BPM := 200
+const MIN_BPM := 0
+const MAX_BPM := 1000
 
 func _ready() -> void:
 	bpm = default_bpm
@@ -58,11 +58,14 @@ func _open_bpm_dialog() -> void:
 
 func _apply_bpm_from_input() -> void:
 	var text := bpm_input.text.strip_edges()
-	if not text.is_valid_int():
+	
+	if not text.is_valid_float():
 		_show_bpm_error("Please enter a number.")
 		return
 
-	var value := int(text)
+	var value := float(text)
+
+
 	if value < MIN_BPM or value > MAX_BPM:
 		_show_bpm_error("BPM must be between %d and %d." % [MIN_BPM, MAX_BPM])
 		return
@@ -126,14 +129,18 @@ func _update_song_text(forced_text: String = "") -> void:
 # Navigation / misc
 # =========================
 func _go_to_main_menu() -> void:
-	print("GO TO MAIN MENU: main_menu_scene =", main_menu_scene)
 	if main_menu_scene == null:
 		print("Main menu scene not set.")
 		return
+
+	# ★タイトルで決めた設定を保存
+	GameSettings.bpm = bpm
+	GameSettings.song_path = selected_song_path
+
 	get_tree().change_scene_to_packed(main_menu_scene)
 
 func _update_bpm_text() -> void:
-	bpm_button.text = "BPM Setting: %d" % bpm
+	bpm_button.text = "BPM Setting: %.1f" % bpm
 
 func _on_settings_pressed() -> void:
 	print("Settings (TODO)")
