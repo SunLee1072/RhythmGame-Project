@@ -71,7 +71,7 @@ func _on_hurtbox_area_entered(opponent_hitbox: Hitbox) -> void:
 		take_damage(opponent_hitbox.damage)
 	else:
 		print("Ally collision, no damage taken")
-
+	
 
 func test_atk1():
 	hitbox.punch(false, 0.6, flip_atk)
