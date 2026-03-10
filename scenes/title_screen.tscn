@@ -1,6 +1,36 @@
-[gd_scene load_steps=2 format=3 uid="uid://djp7so86gj214"]
+[gd_scene load_steps=9 format=3 uid="uid://djp7so86gj214"]
 
 [ext_resource type="Script" uid="uid://2510xm47tlhu" path="res://scripts/TitleController.gd" id="1_fgkus"]
+[ext_resource type="PackedScene" uid="uid://dqpjudi5lb74f" path="res://scenes/main.tscn" id="2_sa3yf"]
+[ext_resource type="FontFile" uid="uid://dsqa4ahjwvajs" path="res://art/Press_Start_2P/PressStart2P-Regular.ttf" id="3_s4lrb"]
+[ext_resource type="Texture2D" uid="uid://c1ih6mv0nxdov" path="res://art/new_atlas_texture.tres" id="4_mgrm8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sa3yf"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.50269943, 0.7392108, 0.8916493, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="Theme" id="Theme_sa3yf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mgrm8"]
+bg_color = Color(0.2615362, 0.34165657, 0.6088738, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dc4i4"]
+bg_color = Color(0.42682782, 0.22136855, 0.5056733, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -10,6 +40,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fgkus")
+main_menu_scene = ExtResource("2_sa3yf")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
@@ -18,28 +49,47 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.15864578, 0.16539404, 0.24417496, 1)
 
 [node name="Center" type="VBoxContainer" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -17.5
-offset_right = 4.0
-offset_bottom = 17.5
-grow_horizontal = 2
-grow_vertical = 2
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_left = 500.0
+offset_top = 350.0
+offset_right = 1000.0
+offset_bottom = 705.0
+scale = Vector2(0.8, 0.8)
+alignment = 1
 
 [node name="LogoLabel" type="Label" parent="Center"]
 layout_mode = 2
 
-[node name="BPMButton" type="Button" parent="Center"]
-custom_minimum_size = Vector2(220, 40)
+[node name="StartButton" type="Button" parent="Center"]
+custom_minimum_size = Vector2(400, 120)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.0025312377, 0.0026798858, 0.0024204082, 1)
+theme_override_fonts/font = ExtResource("3_s4lrb")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_sa3yf")
+text = "Start Game!"
+
+[node name="BPMButton" type="Button" parent="Center"]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+theme = SubResource("Theme_sa3yf")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_s4lrb")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
 text = "BPM Setting"
+
+[node name="SongButton" type="Button" parent="Center"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_s4lrb")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_dc4i4")
 
 [node name="BottomRight" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -72,3 +122,37 @@ text = "Exit"
 [node name="BPMInput" type="LineEdit" parent="PopupLayer/BPMDialog"]
 offset_right = 68.5625
 offset_bottom = 31.0
+
+[node name="SongFileDialog" type="FileDialog" parent="PopupLayer"]
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.mp3 ; MP3 Audio")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -426.0
+offset_top = 50.0
+offset_right = 189.0
+offset_bottom = 135.0
+grow_horizontal = 2
+scale = Vector2(1.5, 1.5)
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_s4lrb")
+theme_override_font_sizes/font_size = 41
+text = "Saturday Night 
+  Beat’em Up"
+
+[node name="NewAtlasTexture" type="Sprite2D" parent="."]
+position = Vector2(674.00006, 273)
+scale = Vector2(3.9791658, 3.5416665)
+texture = ExtResource("4_mgrm8")
