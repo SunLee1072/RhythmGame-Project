@@ -19,16 +19,6 @@ func _ready() -> void:
 	notes_node = get_node(notes_path)
 	key_listener.rhythm_action.connect(_on_rhythm_action)
 	_play_selected_song()
-	
-	if GameSettings.song_path != "":
-		var bytes := FileAccess.get_file_as_bytes(GameSettings.song_path)
-		if not bytes.is_empty():
-			var mp3 := AudioStreamMP3.new()
-			mp3.data = bytes
-			music.stream = mp3
-			music.play()
-		else:
-			push_warning("Failed to read: " + GameSettings.song_path)	
 
 func _on_rhythm_action(action: String) -> void:
 	character.do_attack(action)
@@ -73,5 +63,10 @@ func _play_selected_song() -> void:
 
 	music.stream = mp3
 	music.play()
-	await get_tree().process_frame
-	note_spawner.start_from_song()
+
+	# 秒ベース譜面に必要なものを渡す
+	note_spawner.set_music_player(music)
+	note_spawner.load_chart([
+		{"t": 1.25, "key": &"A"},
+		{"t": 2.30, "key": &"S"},
+	])

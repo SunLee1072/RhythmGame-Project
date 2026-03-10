@@ -36,7 +36,6 @@ texture = ExtResource("4_jkv2x")
 
 [node name="SpawnTimer" type="Timer" parent="."]
 wait_time = 0.7
-autostart = true
 
 [node name="KeyListener" type="Node" parent="."]
 script = ExtResource("3_h2yge")
@@ -46,7 +45,6 @@ ui_path = NodePath("../UI")
 
 [node name="SpawnTimerS" type="Timer" parent="."]
 wait_time = 2.8
-autostart = true
 
 [node name="UI" type="CanvasLayer" parent="."]
 script = ExtResource("7_kek77")
@@ -80,7 +78,6 @@ text = "Great!"
 notes_path = NodePath("../Notes")
 texture_a = ExtResource("13_jkv2x")
 texture_s = ExtResource("14_jbj1t")
-bpm = 64.0
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("13_a8y0u")
