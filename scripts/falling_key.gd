@@ -5,7 +5,7 @@ class_name FallingKey
 @export var speed: float = 300.0
 @export var note_texture: Texture2D
 
-@export var sprite_scale: float = 0.3  # ★ここ追加
+@export var sprite_scale: float = 0.3 
 
 @onready var sprite: Sprite2D = $Sprite2D
 

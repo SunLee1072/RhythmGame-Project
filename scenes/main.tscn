@@ -1,9 +1,10 @@
-[gd_scene load_steps=21 format=4 uid="uid://dqpjudi5lb74f"]
+[gd_scene load_steps=22 format=4 uid="uid://dqpjudi5lb74f"]
 
 [ext_resource type="Script" uid="uid://s6l31l5osb31" path="res://scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://b3tn183aq8qxi" path="res://scenes/falling_key.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://bucilib74y4t7" path="res://scripts/key_listener.gd" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://cnsc5knd55ht7" path="res://art/Untitled presentation.png" id="4_272bh"]
+[ext_resource type="AudioStream" uid="uid://dbyy263mbtxhm" path="res://audio/9jackjack8-summer-disco-362344.mp3" id="4_dp3eg"]
 [ext_resource type="Texture2D" uid="uid://cjjch5t82mxmk" path="res://art/note.png" id="4_muem4"]
 [ext_resource type="Texture2D" uid="uid://chxqrhbvn5ws" path="res://art/Screenshot 2026-01-27 at 11.12.02.png" id="7_5vw27"]
 [ext_resource type="Script" uid="uid://fnxruifgnnot" path="res://scripts/ui.gd" id="7_kek77"]
@@ -30,13 +31,13 @@ texture = ExtResource("17_muem4")
 [sub_resource type="TileSet" id="TileSet_0ld40"]
 sources/0 = SubResource("TileSetAtlasSource_dp3eg")
 
-
 [node name="Main" type="Node2D"]
 script = ExtResource("1_ig7tw")
 falling_key_scene = ExtResource("2_0xm2m")
 notes_path = NodePath("Notes")
 texture_a = SubResource("CompressedTexture2D_jbj1t")
 texture_s = ExtResource("4_272bh")
+default_song = ExtResource("4_dp3eg")
 
 [node name="Notes" type="Node2D" parent="."]
 
@@ -93,10 +94,8 @@ text = "Great!"
 texture_filter = 1
 position = Vector2(0, 361)
 notes_path = NodePath("../Notes")
-
 texture_a = ExtResource("12_jbj1t")
 texture_s = ExtResource("13_muem4")
-bpm = 64.0
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("13_a8y0u")
