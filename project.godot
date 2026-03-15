@@ -24,7 +24,7 @@ GameSettings="*res://GameSettings.gd"
 [display]
 
 window/size/viewport_width=960
-window/size/viewport_height=720
+window/size/viewport_height=540
 window/stretch/scale=2.55
 
 [input]

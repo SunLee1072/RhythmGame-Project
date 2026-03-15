@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://dqpjudi5lb74f"]
+[gd_scene load_steps=21 format=4 uid="uid://dqpjudi5lb74f"]
 
 [ext_resource type="Script" uid="uid://s6l31l5osb31" path="res://scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://b3tn183aq8qxi" path="res://scenes/falling_key.tscn" id="2_0xm2m"]
@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://cjjch5t82mxmk" path="res://art/note.png" id="4_muem4"]
 [ext_resource type="Texture2D" uid="uid://chxqrhbvn5ws" path="res://art/Screenshot 2026-01-27 at 11.12.02.png" id="7_5vw27"]
 [ext_resource type="Script" uid="uid://fnxruifgnnot" path="res://scripts/ui.gd" id="7_kek77"]
-[ext_resource type="Texture2D" uid="uid://dm4syxvbawucf" path="res://art/Screenshot 2026-01-27 at 11.18.08.png" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://dtn6o47067pb1" path="res://scenes/HUD.tscn" id="10_4c57u"]
 [ext_resource type="PackedScene" uid="uid://bvrxortgf5hl2" path="res://scenes/game_test_1.tscn" id="11_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://csrm5peu8t1nc" path="res://scenes/note_spawner.tscn" id="12_eb6dy"]
@@ -72,7 +71,10 @@ offset_right = 2474.0
 offset_bottom = 439.0
 scale = Vector2(0.1, 0.1)
 texture_under = ExtResource("7_5vw27")
-texture_progress = ExtResource("8_5vw27")
+texture_progress = ExtResource("7_5vw27")
+tint_under = Color(0, 0, 0, 0.6)
+tint_progress = Color(0, 0.8980392, 1, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="JudgeText" type="Label" parent="UI"]
 visible = false
@@ -107,6 +109,7 @@ position = Vector2(602, 223)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(604, 321)
+zoom = Vector2(0.2, 0.2)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 z_index = -3
