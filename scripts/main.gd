@@ -4,6 +4,7 @@ extends Node2D
 @onready var character = $CombatRoot/Combat/player/TestCharacter/HitboxHurtbox/Character
 @onready var music: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var note_spawner: NoteSpawner = $NoteSpawner
+@onready var result_screen = $ResultScreen
 
 @export var falling_key_scene: PackedScene
 @export var notes_path: NodePath
@@ -22,6 +23,8 @@ func _ready() -> void:
 	key_listener.rhythm_action.connect(_on_rhythm_action)
 	_play_selected_song()
 
+	music.finished.connect(_on_song_finished)
+	
 func _on_rhythm_action(action: String) -> void:
 	_log_hit_time(action)
 	character.do_attack(action)
@@ -36,7 +39,8 @@ func _on_spawn_timer_timeout() -> void:
 
 	
 	
-
+func _on_song_finished() -> void:
+	result_screen.show_results(ScoreManager.score, ScoreManager.max_combo)
 
 func _on_spawn_timer_s_timeout() -> void:
 	_spawn_s_note_delayed()
